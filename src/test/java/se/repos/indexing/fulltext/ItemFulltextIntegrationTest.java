@@ -35,7 +35,7 @@ import se.repos.indexing.solrj.SolrAdd;
  */
 @QuarkusTest
 @TestProfile(SvnSolrRepositemProfile.class)
-public class ItemFulltextIntegrationTest {
+public class ItemFulltextIntegrationTest extends SolrDevServiceTest {
 
 	@Inject
 	@Named("repositem")
