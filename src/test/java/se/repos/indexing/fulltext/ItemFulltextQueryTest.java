@@ -24,7 +24,7 @@ import jakarta.inject.Named;
  */
 @QuarkusTest
 @TestProfile(SolrRepositemProfile.class)
-public class ItemFulltextQueryTest {
+public class ItemFulltextQueryTest extends SolrDevServiceTest {
 
 	@Inject
 	@Named("repositem")
