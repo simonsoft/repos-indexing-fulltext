@@ -13,7 +13,6 @@ import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.tmatesoft.svn.core.SVNException;
 import org.tmatesoft.svn.core.io.SVNRepository;
@@ -22,7 +21,6 @@ import jakarta.enterprise.context.control.ActivateRequestContext;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 import jakarta.inject.Inject;
-import jakarta.inject.Named;
 import se.repos.indexing.item.IndexingItemStandalone;
 import se.repos.indexing.solrj.SolrAdd;
 
@@ -38,17 +36,7 @@ import se.repos.indexing.solrj.SolrAdd;
 public class ItemFulltextIntegrationTest extends SolrDevServiceTest {
 
 	@Inject
-	@Named("repositem")
-	SolrClient repositem;
-
-	@Inject
 	SVNRepository svnkit;
-	
-	@AfterEach
-	public void tearDown() throws SolrServerException, IOException {
-		repositem.deleteByQuery("*:*");
-		repositem.commit();
-	}
 	
 	/**
 	 * Test the index of the structure in Repos Search 1 test sets.
