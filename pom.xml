@@ -54,7 +54,7 @@
 		<dependency>
 			<groupId>${project.groupId}</groupId>
 			<artifactId>repos-indexing</artifactId>
-			<version>0.40-PR2-SNAPSHOT</version>
+			<version>0.40-SNAPSHOT</version>
 		</dependency>
 		
 		<!-- Keep Tika 1.25 for releases 2022 Q1-Q2. -->
