@@ -6,15 +6,11 @@ package se.repos.indexing.fulltext;
 import static org.junit.Assert.*;
 
 import org.apache.solr.client.solrj.SolrQuery;
-import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.common.SolrInputDocument;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
 
 /**
  * Tests field rules such as analysis and copy fields, with actual solr queries.
@@ -24,18 +20,8 @@ import jakarta.inject.Named;
  */
 @QuarkusTest
 @TestProfile(SolrRepositemProfile.class)
-public class ItemFulltextQueryTest {
+public class ItemFulltextQueryTest extends SolrDevServiceTest {
 
-	@Inject
-	@Named("repositem")
-	SolrClient repositem;
-	
-	@AfterEach
-	public void clearIndex() throws Exception {
-		repositem.deleteByQuery("*:*");
-		repositem.commit();
-	}	
-	
 	@Test
 	public void testLanguageDetection() {
 		// TODO can we support language detection as in Stanbol? d.setField("language", "en-US");
